@@ -1,0 +1,149 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SAI Cookart menu</title>
+<meta name="claude:search" content="Mobile food menu for SAI Cookart, a small cafe in Dakshinkhan, Dhaka. Shows the Christmas combo offers first, then fast food, snacks, rice meals, soup, tea, coffee and fresh juice with prices in taka, plus a WhatsApp order button. Dark blue and yellow design, made to open from a QR code on a phone.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap">
+<style>
+/* Layout: one phone-width column. Brand header, sticky chip nav, offers first, then dotted-leader price lists, fixed WhatsApp bar. */
+:root{
+  --bg:#13203b; --surface:#1b2c4f; --line:#31477a; --fg:#f4f6fb; --muted:#a8b7d6; --gold:#f7c82e; --gold-ink:#171200;
+  --f-display:'Oswald','Arial Narrow',Impact,sans-serif;
+  --f-body:'DM Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:1rem;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:40rem;margin-inline:auto}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.top{padding-block:1.75rem 1.25rem;text-align:left}
+.brand{display:flex;align-items:center;gap:.75rem;font-family:var(--f-display);font-weight:700;color:var(--gold);line-height:.95;letter-spacing:.02em}
+.brand svg{width:2.4rem;height:3.4rem;flex:none}
+.brand .w1{display:block;font-size:3.6rem}
+.brand .w2{display:block;font-size:2.3rem;letter-spacing:.08em}
+.tag{margin-top:.5rem;color:var(--gold);font-weight:500}
+.where{margin-top:.25rem;color:var(--muted);font-size:.9rem}
+
+.chips{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));border-bottom:1px solid var(--line)}
+.chips-in{display:flex;gap:.5rem;overflow-x:auto;padding:.7rem max(16px,env(safe-area-inset-right,0px)) .7rem max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;min-width:0}
+.chips-in::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:.45rem .95rem;font-weight:500;font-size:.92rem;cursor:pointer}
+.chip.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:700}
+
+main{padding-block:1.5rem 7rem}
+section{scroll-margin-top:4.5rem}
+.cat,#offers,#specials{margin-top:2.25rem}
+#offers{margin-top:0}
+.cat-h{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:2px solid var(--gold);padding-bottom:.35rem;margin-bottom:.5rem}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);text-wrap:balance}
+.unit{color:var(--muted);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+
+.offers{display:grid;gap:1rem;margin-top:.9rem}
+.offer{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.offer h3{font-family:var(--f-display);font-weight:600;font-size:1.5rem;line-height:1.15;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+.o-sub{color:var(--muted);font-size:.9rem;margin-top:.2rem}
+.inc{display:grid;gap:.25rem}
+.inc li{position:relative;padding-left:1.1rem;color:var(--fg);min-width:0}
+.inc li::before{content:"+";position:absolute;left:0;color:var(--gold);font-weight:700}
+.o-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:.25rem}
+.was{display:flex;flex-direction:column;gap:.15rem;color:var(--muted);font-size:.9rem}
+.was b{color:var(--fg);font-weight:700}
+.now{margin-left:auto;background:var(--gold);color:var(--gold-ink);border-radius:10px;padding:.2rem .9rem .3rem;font-family:var(--f-display);font-weight:700;font-size:2.4rem;line-height:1.1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:.35rem}
+.now span{font-size:1rem;font-weight:600}
+
+.list li{display:flex;align-items:baseline;gap:.5rem;padding-block:.5rem}
+.nm{min-width:0}
+.dots{flex:1;min-width:1rem;border-bottom:2px dotted var(--line);transform:translateY(-.25rem)}
+.pr{font-weight:700;font-variant-numeric:tabular-nums}
+
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem;margin-top:.9rem}
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.s-n{font-family:var(--f-display);font-weight:600;font-size:1.3rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.15}
+.s-p{font-family:var(--f-display);font-weight:700;font-size:1.8rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.s-p i{font-style:normal;font-size:.95rem;font-weight:600;margin-right:.3rem}
+
+.foot{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;display:grid;gap:.4rem}
+.foot b{color:var(--fg)}
+.sel{color:var(--fg);font-weight:700;user-select:all;-webkit-user-select:all}
+.copy{justify-self:start;margin-top:.3rem;background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+
+.order{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--line);
+  padding:.75rem max(16px,env(safe-area-inset-right,0px)) calc(.75rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.go{display:flex;align-items:center;justify-content:center;gap:.6rem;max-width:40rem;margin-inline:auto;background:var(--gold);color:var(--gold-ink);text-decoration:none;
+  font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:.05em;text-transform:uppercase;border-radius:12px;padding:.8rem 1rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand">
+      <svg viewBox="0 0 24 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 2v10c0 3 2 5 7 5s7-2 7-5V2M12 2v30M12 17v15"/></svg>
+      <span><span class="w1">SAI</span><span class="w2">COOKART</span></span>
+    </h1>
+    <p class="tag">Your Love Is Our Strength.</p>
+    <p class="where">Ashiyan City, near Northern University, Dakshinkhan, Dhaka</p>
+  </header>
+</div>
+<nav class="chips" aria-label="Menu sections"><div class="chips-in" id="chips"><button type="button" class="chip on" data-target="offers" aria-current="true">Offers</button><button type="button" class="chip" data-target="fast-food">Fast Food</button><button type="button" class="chip" data-target="snacks">Snacks</button><button type="button" class="chip" data-target="main-meal">Main Meal</button><button type="button" class="chip" data-target="soup">Soup</button><button type="button" class="chip" data-target="tea">Tea</button><button type="button" class="chip" data-target="coffee">Coffee</button><button type="button" class="chip" data-target="juice">Juice</button><button type="button" class="chip" data-target="specials">Specials</button></div></nav>
+<div class="wrap">
+<main>
+  <section id="offers">
+    <div class="cat-h"><h2>Christmas Offers</h2><span class="unit">price in Tk</span></div>
+    <div class="offers"><article class="offer"><div class="o-head"><h3>Christmas Mega Combo</h3><p class="o-sub">Smart way. Sharing combo for 2 people</p></div><ul class="inc"><li>SAI Special Fried Rice</li><li>Chicken Meat Box (4 pcs crispy)</li><li>Crispy Chicken Burger</li><li>2 &times; Coca-Cola 250ml</li></ul><div class="o-foot"><div class="was"><s>Tk 600</s><b>Save Tk 100</b></div><div class="now"><span>Tk</span>500</div></div></article><article class="offer"><div class="o-head"><h3>Christmas Sandwich Combo</h3><p class="o-sub">Sandwich + drinks. For 2 people</p></div><ul class="inc"><li>SAI Special Sandwich</li><li>Crispy Chicken Burger</li><li>Chicken Meat Box (4 pcs crispy)</li><li>2 &times; Virgin Mojito</li></ul><div class="o-foot"><div class="was"><s>Tk 630</s><b>Save Tk 130</b></div><div class="now"><span>Tk</span>500</div></div></article><article class="offer"><div class="o-head"><h3>Buy 1 Get 2</h3></div><ul class="inc"><li>Buy 1 Crispy Chicken Burger + 250ml Coca-Cola</li><li>Get 1 Burger + French Fry free</li></ul><div class="o-foot"><div class="was"></div><div class="now"><span>Tk</span>399</div></div></article><article class="offer"><div class="o-head"><h3>Chicken Meat Box Combo</h3></div><ul class="inc"><li>Chicken Meat Box</li><li>French Fry</li><li>250ml Coca-Cola</li></ul><div class="o-foot"><div class="was"><s>Tk 420</s><b>Save Tk 71</b></div><div class="now"><span>Tk</span>349</div></div></article><article class="offer"><div class="o-head"><h3>Buy 1 Get 1 Sandwich</h3></div><ul class="inc"><li>Buy 1 Grilled Chicken Sandwich</li><li>Get 1 sandwich free</li></ul><div class="o-foot"><div class="was"><s>Tk 320</s><b>Save Tk 71</b></div><div class="now"><span>Tk</span>249</div></div></article></div>
+  </section>
+  <section id="fast-food" class="cat"><div class="cat-h"><h2>Fast Food</h2><span class="unit">price in Tk</span></div><ul class="list"><li><span class="nm">Chicken Fry (1 Pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">120</span></li><li><span class="nm">Lajjiyu Chicken (2 Pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">120</span></li><li><span class="nm">Chicken Gogi</span><span class="dots" aria-hidden="true"></span><span class="pr">130</span></li><li><span class="nm">Butter Chicken (4 Pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">180</span></li><li><span class="nm">Special Naga Chicken</span><span class="dots" aria-hidden="true"></span><span class="pr">160</span></li><li><span class="nm">Meat Box</span><span class="dots" aria-hidden="true"></span><span class="pr">180</span></li><li><span class="nm">Nachos</span><span class="dots" aria-hidden="true"></span><span class="pr">130</span></li><li><span class="nm">Burger</span><span class="dots" aria-hidden="true"></span><span class="pr">120</span></li><li><span class="nm">Mini Burger</span><span class="dots" aria-hidden="true"></span><span class="pr">100</span></li><li><span class="nm">Fried Golden Bags Chicken / Prawn (4 Pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">110</span></li><li><span class="nm">Veg Fried Golden Bags (4 Pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">80</span></li><li><span class="nm">Egg Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">60</span></li><li><span class="nm">SAI Special Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">110</span></li><li><span class="nm">Chicken Sub Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">140</span></li><li><span class="nm">Vegetable Pakora (4 Pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">40</span></li></ul></section><section id="snacks" class="cat"><div class="cat-h"><h2>Snacks</h2><span class="unit">price in Tk</span></div><ul class="list"><li><span class="nm">Chicken Noodles</span><span class="dots" aria-hidden="true"></span><span class="pr">150</span></li><li><span class="nm">Chicken Pasta</span><span class="dots" aria-hidden="true"></span><span class="pr">190</span></li><li><span class="nm">Cheese Pasta</span><span class="dots" aria-hidden="true"></span><span class="pr">210</span></li><li><span class="nm">Italian Pasta</span><span class="dots" aria-hidden="true"></span><span class="pr">160</span></li><li><span class="nm">Vegetable Roll</span><span class="dots" aria-hidden="true"></span><span class="pr">70</span></li><li><span class="nm">Chicken Roll</span><span class="dots" aria-hidden="true"></span><span class="pr">130</span></li><li><span class="nm">French Fry</span><span class="dots" aria-hidden="true"></span><span class="pr">100</span></li><li><span class="nm">Chola</span><span class="dots" aria-hidden="true"></span><span class="pr">50</span></li><li><span class="nm">Shrimp Fry</span><span class="dots" aria-hidden="true"></span><span class="pr">130</span></li><li><span class="nm">Potato Wedges</span><span class="dots" aria-hidden="true"></span><span class="pr">90</span></li><li><span class="nm">Spicy Masala Noodles</span><span class="dots" aria-hidden="true"></span><span class="pr">100</span></li></ul></section><section id="main-meal" class="cat"><div class="cat-h"><h2>Main Meal</h2><span class="unit">price in Tk</span></div><ul class="list"><li><span class="nm">Fried Rice</span><span class="dots" aria-hidden="true"></span><span class="pr">120</span></li><li><span class="nm">Chicken Fried Rice</span><span class="dots" aria-hidden="true"></span><span class="pr">160</span></li><li><span class="nm">Garlic Fried Rice</span><span class="dots" aria-hidden="true"></span><span class="pr">140</span></li><li><span class="nm">SAI Special Fried Rice</span><span class="dots" aria-hidden="true"></span><span class="pr">190</span></li><li><span class="nm">Chicken Biriyani</span><span class="dots" aria-hidden="true"></span><span class="pr">140</span></li><li><span class="nm">Egg Khichuri</span><span class="dots" aria-hidden="true"></span><span class="pr">120</span></li><li><span class="nm">Morog Polaw</span><span class="dots" aria-hidden="true"></span><span class="pr">200</span></li></ul></section><section id="soup" class="cat"><div class="cat-h"><h2>Hot Soup</h2><span class="unit">price in Tk</span></div><ul class="list"><li><span class="nm">Chicken Thai Soup</span><span class="dots" aria-hidden="true"></span><span class="pr">110</span></li><li><span class="nm">Corn Soup</span><span class="dots" aria-hidden="true"></span><span class="pr">70</span></li><li><span class="nm">Hot / Sour Soup</span><span class="dots" aria-hidden="true"></span><span class="pr">140</span></li><li><span class="nm">Cream Chicken Soup</span><span class="dots" aria-hidden="true"></span><span class="pr">160</span></li><li><span class="nm">SAI Special Soup</span><span class="dots" aria-hidden="true"></span><span class="pr">190</span></li></ul></section><section id="tea" class="cat"><div class="cat-h"><h2>Tea</h2><span class="unit">price in Tk</span></div><ul class="list"><li><span class="nm">Black Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">20</span></li><li><span class="nm">Masala Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">20</span></li><li><span class="nm">Lemon Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">25</span></li><li><span class="nm">Colour Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">10</span></li><li><span class="nm">Honey / Ginger Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">35</span></li><li><span class="nm">Mint Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">25</span></li><li><span class="nm">Malta Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">30</span></li><li><span class="nm">Milk Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">20</span></li><li><span class="nm">Horlicks Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">40</span></li><li><span class="nm">SAI Cookart Special Tea</span><span class="dots" aria-hidden="true"></span><span class="pr">50</span></li></ul></section><section id="coffee" class="cat"><div class="cat-h"><h2>Coffee</h2><span class="unit">price in Tk</span></div><ul class="list"><li><span class="nm">Black Coffee</span><span class="dots" aria-hidden="true"></span><span class="pr">30</span></li><li><span class="nm">Milk Coffee</span><span class="dots" aria-hidden="true"></span><span class="pr">40</span></li><li><span class="nm">Latte</span><span class="dots" aria-hidden="true"></span><span class="pr">60</span></li><li><span class="nm">Gold Coffee</span><span class="dots" aria-hidden="true"></span><span class="pr">50</span></li><li><span class="nm">SAI Cookart Special Coffee</span><span class="dots" aria-hidden="true"></span><span class="pr">80</span></li><li><span class="nm">Cold Coffee</span><span class="dots" aria-hidden="true"></span><span class="pr">120</span></li></ul></section><section id="juice" class="cat"><div class="cat-h"><h2>Fresh Juice</h2><span class="unit">price in Tk</span></div><ul class="list"><li><span class="nm">Banana Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">60</span></li><li><span class="nm">Papaya Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">70</span></li><li><span class="nm">Apple Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">100</span></li><li><span class="nm">Mango Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">80</span></li><li><span class="nm">Water Melon Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">70</span></li><li><span class="nm">Pomegranate Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">110</span></li><li><span class="nm">Grape Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">100</span></li><li><span class="nm">Mix Fruit Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">110</span></li><li><span class="nm">Orange Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">80</span></li><li><span class="nm">Pineapple Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">80</span></li><li><span class="nm">Lime Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">50</span></li><li><span class="nm">Dragon Fruit Juice</span><span class="dots" aria-hidden="true"></span><span class="pr">130</span></li></ul></section>
+  <section id="specials">
+    <div class="cat-h"><h2>Special Drinks</h2><span class="unit">price in Tk</span></div>
+    <div class="specs"><div class="spec"><span class="s-n">Kyoto Sunrise</span><span class="s-p"><i>Tk</i>130</span></div><div class="spec"><span class="s-n">King Coconut</span><span class="s-p"><i>Tk</i>200</span></div></div>
+  </section>
+  <footer class="foot">
+    <p><b>SAI Cookart</b> &middot; Sai, Founder</p>
+    <p>WhatsApp: <span class="sel" id="num">+880 1411-062373</span></p>
+    <p>@saicookart_a123</p>
+    <p>Ashiyan City, near Northern University, Dakshinkhan, Dhaka</p>
+    <button type="button" class="copy" id="copy-num">Copy number</button>
+  </footer>
+</main>
+</div>
+<div class="order"><a class="go" href="https://wa.me/8801411062373?text=Hi%20SAI%20Cookart%2C%20I%20want%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var scroller=document.getElementById('chips');
+  var map={};
+  chips.forEach(function(c){map[c.getAttribute('data-target')]=c;});
+  function mark(c){
+    chips.forEach(function(x){x.classList.remove('on');x.removeAttribute('aria-current');});
+    c.classList.add('on');c.setAttribute('aria-current','true');
+    scroller.scrollLeft=c.offsetLeft-(scroller.clientWidth-c.offsetWidth)/2;
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var el=document.getElementById(c.getAttribute('data-target'));
+      if(el){el.scrollIntoView({block:'start'});}
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){mark(map[e.target.id]);}});
+    },{rootMargin:'-25% 0px -70% 0px'});
+    [].slice.call(document.querySelectorAll('main section')).forEach(function(s){io.observe(s);});
+  }
+  var btn=document.getElementById('copy-num');
+  function reset(){setTimeout(function(){btn.textContent='Copy number';},1800);}
+  btn.addEventListener('click',function(){
+    try{
+      navigator.clipboard.writeText('+8801411062373').then(function(){btn.textContent='Copied';reset();},function(){btn.textContent='Select the number above';reset();});
+    }catch(e){btn.textContent='Select the number above';reset();}
+  });
+})();
+</script>
+
+</body></html>
